@@ -1,0 +1,33 @@
+# Private local settings and secrets
+.env
+.env.*
+!.env.example
+/data/
+/private/
+**/cameras.json
+*.keychain*
+
+# Build outputs, downloaded toolchains, and local dependency caches
+/target/
+/target-intel/
+/target-arm64/
+/.cargo-home/
+/.intel-sysroot/
+/.build-tools/
+/runtime/
+/licenses/
+/*.app/
+/*.zip
+/*.dmg
+*.log
+/shots/
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Retain the original FFmpeg source archive; exclude extracted trees and binaries
+/engine-source/*
+!/engine-source/ffmpeg-9.1.tar.xz
+
+# Generated decoder test output; keep only the original sample video fixture
+/tests/*.rgba

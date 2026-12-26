@@ -1,0 +1,6 @@
+* text=auto
+*.rs text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+/tests/pattern.ts binary
+/engine-source/*.tar.xz binary
