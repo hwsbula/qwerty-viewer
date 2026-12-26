@@ -2,11 +2,17 @@
 
 A minimal camera wall for Macs. The window contains only camera video. Controls live in the native Mac menu bar.
 
+## Download for Mac
+
+[**Download Qwerti Viewer (.dmg)**](https://github.com/hwsbula/qwerty-viewer-releases/releases/latest/download/Qwerti-Viewer-Mac.dmg) · [ZIP](https://github.com/hwsbula/qwerty-viewer-releases/releases/latest/download/Qwerti-Viewer-Mac.zip) · [All releases](https://github.com/hwsbula/qwerty-viewer-releases/releases) · [Installation guide](INSTALL.md)
+
+Public installers are hosted separately; this source repository remains private.
+
 ## Install
 
 Copy Qwerti Viewer.app to Applications and open it. Qwerti-Viewer-Mac.zip contains the same app for copying to another Mac. This is a Universal release: both Qwerti Viewer and the included video engine contain Apple Silicon (arm64) and Intel (x86_64) code, with only macOS system-library dependencies. No separate player or Homebrew installation is required. The deployment target is macOS 11 or later; the request targets Macs running the latest OS.
 
-The package has a local ad-hoc signature, not an Apple Developer ID signature or Apple notarization. No developer signing identity is available in this environment. A copied or downloaded app may require approval in macOS Privacy & Security before opening. The Apple Silicon package was launched and checked here. Intel code compiled and its architecture and linkage were checked; this host has neither Intel hardware nor Rosetta, so Intel runtime remains unverified.
+The package has a local ad-hoc signature, not an Apple Developer ID signature or Apple notarization. No developer signing identity is available in this environment. After trying to open a blocked copy, approve it through System Settings → Privacy & Security → Open Anyway if you trust the download. See [the installation guide](INSTALL.md). The Apple Silicon package was launched and checked here. Intel code compiled and its architecture and linkage were checked; this host has neither Intel hardware nor Rosetta, so Intel runtime remains unverified.
 
 ## Use
 
@@ -32,7 +38,7 @@ Source is tracked at [hwsbula/qwerty-viewer](https://github.com/hwsbula/qwerty-v
 
 On a Mac with Rust and Xcode Command Line Tools installed, `cargo build --locked` builds the native development executable. This workspace can also use its ignored dependency cache with `CARGO_HOME="$PWD/.cargo-home" cargo build --offline`.
 
-For the Universal package, install both standard-library targets with `rustup target add aarch64-apple-darwin x86_64-apple-darwin`, then run `python3 build-universal.py`. The script works on Apple Silicon or Intel, builds optimized executables for both architectures, combines both video engines, and creates Qwerti Viewer.app and Qwerti-Viewer-Mac.zip. This workspace has an ignored local Intel sysroot that the script uses when available; a fresh clone uses the installed Rust targets instead.
+For the Universal package, install both standard-library targets with `rustup target add aarch64-apple-darwin x86_64-apple-darwin`, then run `python3 build-universal.py`. The script works on Apple Silicon or Intel, builds optimized executables for both architectures, combines both video engines, and creates Qwerti Viewer.app, Qwerti-Viewer-Mac.zip, Qwerti-Viewer-Mac.dmg and SHA256SUMS.txt. This workspace has an ignored local Intel sysroot that the script uses when available; a fresh clone uses the installed Rust targets instead.
 
 `build-engine.sh arm64` and `build-engine.sh x86_64` reproduce the engines from the tracked, official FFmpeg source archive. `bundle.py` verifies both architectures, includes licenses and FFmpeg source, signs locally, and archives the app. Generated apps, archives, caches, toolchains, screenshots, logs, decoded test output and personal settings are excluded from Git; the source archive and original sample test video are included.
 
@@ -43,3 +49,7 @@ For the Universal package, install both standard-library targets with `rustup ta
 `./target/debug/qwerti-viewer --screenshot shots/minimal.png` opens without focus, draws 120 frames, saves a PNG and exits. Screenshots use labeled sample scenes and never load personal cameras or Keychain entries. Options: `--compact`, `--appearance light|dark|automatic`, `--capture-view add|help|cameras|single|nine|paused|fullscreen|fullscreen-single|empty`. `--capture-menu add|manage|light|dark|pause` invokes the real AppKit target/action callback before capture to verify native menu wiring. These capture commands do not save preferences. The optional empty capture is intentionally blank; the default capture is a visible sample grid.
 
 There is no original app for visual comparison. See THIRD_PARTY.md for the video engine and Rust dependency notices.
+
+## Publish a release
+
+Build the app, run `python3 verify-download.py` to check copying and launching from the DMG, then commit and tag the version in this private repository, and use `python3 publish-release.py` to upload the already-built installer, ZIP, third-party source and checksums into a draft in `hwsbula/qwerty-viewer-releases`. Review the draft before publishing with `gh release edit vVERSION --repo hwsbula/qwerty-viewer-releases --draft=false --latest`, or use `python3 publish-release.py --publish` to create a new release and publish it after asset validation. The script requires an existing GitHub CLI login with write access, checks the current version and a clean source tree, and never changes repository visibility or replaces an existing release. The public repository contains download instructions and assets only. No Apple signing credentials are needed or used.
