@@ -669,6 +669,8 @@ fn main() -> eframe::Result {
         .and_then(|i| args.get(i + 1))
         .map(PathBuf::from);
     let quiet = screenshot.is_some();
+    let app_icon = eframe::icon_data::from_png_bytes(include_bytes!("../assets/app-icon.png"))
+        .expect("the bundled app icon is a valid PNG");
     #[allow(unused_mut)]
     let mut viewport = ViewportBuilder::default()
         .with_inner_size(if args.iter().any(|a| a == "--compact") {
@@ -678,6 +680,7 @@ fn main() -> eframe::Result {
         })
         .with_min_inner_size([480., 300.])
         .with_title("Qwerti Viewer")
+        .with_icon(app_icon)
         .with_active(!quiet);
     #[cfg(target_os = "windows")]
     if quiet {

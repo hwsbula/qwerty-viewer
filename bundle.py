@@ -30,10 +30,26 @@ macos = bundle/'MacOS'
 macos.mkdir(parents=True)
 shutil.copy2(binary, macos/'Qwerti Viewer')
 shutil.copy2(engine, macos/'ffmpeg')
-info = {'CFBundleName':'Qwerti Viewer', 'CFBundleDisplayName':'Qwerti Viewer', 'CFBundleIdentifier':'com.luma.monitor', 'CFBundleVersion':version, 'CFBundleShortVersionString':version, 'CFBundleExecutable':'Qwerti Viewer', 'CFBundlePackageType':'APPL', 'LSMinimumSystemVersion':'11.0', 'NSHighResolutionCapable':True, 'NSLocalNetworkUsageDescription':'Qwerti Viewer connects to the camera addresses you add.', 'NSAppTransportSecurity':{'NSAllowsArbitraryLoads':True}}
+info = {'CFBundleName':'Qwerti Viewer', 'CFBundleDisplayName':'Qwerti Viewer', 'CFBundleIdentifier':'com.luma.monitor', 'CFBundleVersion':version, 'CFBundleShortVersionString':version, 'CFBundleExecutable':'Qwerti Viewer', 'CFBundlePackageType':'APPL', 'CFBundleIconFile':'AppIcon.icns', 'LSMinimumSystemVersion':'11.0', 'NSHighResolutionCapable':True, 'NSLocalNetworkUsageDescription':'Qwerti Viewer connects to the camera addresses you add.', 'NSAppTransportSecurity':{'NSAllowsArbitraryLoads':True}}
 (bundle/'Info.plist').write_bytes(plistlib.dumps(info))
 resources = bundle/'Resources'
 resources.mkdir()
+# Convert the supplied PNG into standard Mac icon sizes without changing its artwork.
+icon_source = ROOT/'assets/app-icon.png'
+iconset = ROOT/'target/AppIcon.iconset'
+if iconset.exists(): shutil.rmtree(iconset)
+iconset.mkdir(parents=True)
+for points in [16, 32, 128, 256, 512]:
+    for scale in [1, 2]:
+        pixels = points * scale
+        suffix = '@2x' if scale == 2 else ''
+        destination = iconset/f'icon_{points}x{points}{suffix}.png'
+        if pixels == 1024:
+            shutil.copy2(icon_source, destination)
+        else:
+            subprocess.run(['sips', '-z', str(pixels), str(pixels), str(icon_source), '--out', str(destination)], check=True, stdout=subprocess.DEVNULL)
+subprocess.run(['iconutil', '-c', 'icns', str(iconset), '-o', str(resources/'AppIcon.icns')], check=True)
+
 shutil.copytree(licenses, resources/'licenses')
 for name in ['INSTALL.md', 'THIRD_PARTY.md', 'build-engine.sh']:
     shutil.copy2(ROOT/name, resources/name)

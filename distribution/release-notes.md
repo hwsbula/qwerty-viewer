@@ -1,4 +1,8 @@
-# Qwerti Viewer 0.3.2
+# Qwerti Viewer 0.3.3
+
+## Updated app icon
+
+This release uses the supplied blue-and-purple four-pane icon for the app in Finder, the Dock and the app switcher. The artwork is preserved, with all standard Mac icon sizes included.
 
 ## Download and install
 
@@ -18,6 +22,6 @@ Use **Cameras → Add Camera** (⌘N) with a direct stream address that already 
 
 ## Verification and limits
 
-The native build, automated tests, window capture, Universal binary architecture checks and local code-signature verification passed before publication. Intel code is included, but Intel playback has not been tested on physical Intel hardware. Blink account login and stream creation are not included; use your existing working stream or bridge address. Video is silent and is not recorded.
+This is an app-icon update. The app and installers were rebuilt for both Mac architectures. The automated test suite was not rerun for this update. Intel code is included, but Intel playback has not been tested on physical Intel hardware. Blink account login and stream creation are not included; use your existing working stream or bridge address. Video is silent and is not recorded.
 
 `SHA256SUMS.txt` covers the DMG, ZIP and FFmpeg source archive. The source archive is provided for third-party license compliance; it is not an installer. License notices and FFmpeg source are also included inside the app.

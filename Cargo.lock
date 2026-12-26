@@ -1865,7 +1865,7 @@ dependencies = [
 
 [[package]]
 name = "qwerti-viewer"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "eframe",
  "egui",
