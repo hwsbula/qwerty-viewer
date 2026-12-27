@@ -1,6 +1,6 @@
 # Install Qwerti Viewer
 
-1. Download **Qwerti-Viewer-Mac.dmg** from the [official releases](https://github.com/hwsbula/qwerty-viewer-releases/releases/latest).
+1. Download **Qwerti-Viewer-Mac.dmg** from the [official releases](https://github.com/hwsbula/qwerty-viewer/releases/latest).
 2. Open the disk image and drag **Qwerti Viewer** to **Applications**.
 3. Eject the disk image, then open Qwerti Viewer from Applications.
 

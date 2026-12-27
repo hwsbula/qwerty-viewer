@@ -1,10 +1,10 @@
-"""Upload the verified assets to a separate public downloads repository.
-Requires an existing `gh auth login`; never stores a token or exposes private source.
+"""Upload verified Mac downloads to the public application repository.
+Requires an existing `gh auth login`; never stores a token.
 """
 from pathlib import Path
 import argparse, hashlib, json, plistlib, re, subprocess
 ROOT = Path(__file__).resolve().parent
-REPO = 'hwsbula/qwerty-viewer-releases'
+REPO = 'hwsbula/qwerty-viewer'
 args = argparse.ArgumentParser()
 args.add_argument('--publish', action='store_true', help='Publish after asset validation; otherwise leave a draft.')
 options = args.parse_args()
@@ -29,10 +29,10 @@ if set(expected) != set(assets[:-1]): raise SystemExit('Missing download checksu
 for name, digest in expected.items():
     if hashlib.sha256((ROOT/name).read_bytes()).hexdigest() != digest: raise SystemExit('Checksum mismatch: ' + name)
 repo = json.loads(output(['gh', 'repo', 'view', REPO, '--json', 'nameWithOwner,isPrivate']))
-if repo['isPrivate'] or repo['nameWithOwner'] != REPO: raise SystemExit('Expected the separate public downloads repository.')
+if repo['isPrivate'] or repo['nameWithOwner'] != REPO: raise SystemExit('Expected the public Qwerti Viewer application repository.')
 existing = subprocess.run(['gh', 'release', 'view', tag, '--repo', REPO], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 if existing.returncode == 0: raise SystemExit('Release already exists; inspect it before making any changes.')
-run(['gh', 'release', 'create', tag, '--repo', REPO, '--target', 'main', '--draft', '--title', 'Qwerti Viewer ' + version, '--notes-file', str(ROOT/'distribution/release-notes.md'), *[str(ROOT/name) for name in assets]])
+run(['gh', 'release', 'create', tag, '--repo', REPO, '--verify-tag', '--draft', '--title', 'Qwerti Viewer ' + version, '--notes-file', str(ROOT/'distribution/release-notes.md'), *[str(ROOT/name) for name in assets]])
 release = json.loads(output(['gh', 'release', 'view', tag, '--repo', REPO, '--json', 'assets,isDraft']))
 remote = {item['name']: item['size'] for item in release['assets']}
 local = {name: (ROOT/name).stat().st_size for name in assets}

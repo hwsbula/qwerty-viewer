@@ -4,9 +4,9 @@ A minimal camera wall for Macs. The window contains only camera video. Controls 
 
 ## Download for Mac
 
-[**Download Qwerti Viewer (.dmg)**](https://github.com/hwsbula/qwerty-viewer-releases/releases/latest/download/Qwerti-Viewer-Mac.dmg) · [ZIP](https://github.com/hwsbula/qwerty-viewer-releases/releases/latest/download/Qwerti-Viewer-Mac.zip) · [All releases](https://github.com/hwsbula/qwerty-viewer-releases/releases) · [Installation guide](INSTALL.md)
+[**Download Qwerti Viewer (.dmg)**](https://github.com/hwsbula/qwerty-viewer/releases/latest/download/Qwerti-Viewer-Mac.dmg) · [ZIP](https://github.com/hwsbula/qwerty-viewer/releases/latest/download/Qwerti-Viewer-Mac.zip) · [All releases](https://github.com/hwsbula/qwerty-viewer/releases) · [Installation guide](INSTALL.md)
 
-Public installers are hosted separately; this source repository remains private.
+Source code, Mac downloads, installation instructions and issue reports are maintained together in this public repository.
 
 ## Install
 
@@ -52,4 +52,4 @@ There is no original app for visual comparison. See THIRD_PARTY.md for the video
 
 ## Publish a release
 
-Build the app, run `python3 verify-download.py` to check copying and launching from the DMG, then commit and tag the version in this private repository, and use `python3 publish-release.py` to upload the already-built installer, ZIP, third-party source and checksums into a draft in `hwsbula/qwerty-viewer-releases`. Review the draft before publishing with `gh release edit vVERSION --repo hwsbula/qwerty-viewer-releases --draft=false --latest`, or use `python3 publish-release.py --publish` to create a new release and publish it after asset validation. The script requires an existing GitHub CLI login with write access, checks the current version and a clean source tree, and never changes repository visibility or replaces an existing release. The public repository contains download instructions and assets only. No Apple signing credentials are needed or used.
+Build the app, run `python3 verify-download.py` to check copying and launching from the DMG, then commit and tag the version in this repository, and use `python3 publish-release.py` to upload the already-built installer, ZIP, third-party source and checksums into a draft in `hwsbula/qwerty-viewer`. Review the draft before publishing with `gh release edit vVERSION --repo hwsbula/qwerty-viewer --draft=false --latest`, or use `python3 publish-release.py --publish` to create a new release and publish it after asset validation. The script requires an existing GitHub CLI login with write access, checks the current version and a clean source tree, and never changes repository visibility or replaces an existing release. Releases use the same version tags as the application source. No Apple signing credentials are needed or used.

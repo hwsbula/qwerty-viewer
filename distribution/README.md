@@ -4,9 +4,9 @@ A minimal camera viewer for Apple Silicon and Intel Macs. Your cameras fill the 
 
 ## Download for Mac
 
-### [Download Qwerti Viewer for Mac (.dmg)](https://github.com/hwsbula/qwerty-viewer-releases/releases/latest/download/Qwerti-Viewer-Mac.dmg)
+### [Download Qwerti Viewer for Mac (.dmg)](https://github.com/hwsbula/qwerty-viewer/releases/latest/download/Qwerti-Viewer-Mac.dmg)
 
-[ZIP alternative](https://github.com/hwsbula/qwerty-viewer-releases/releases/latest/download/Qwerti-Viewer-Mac.zip) · [All releases](https://github.com/hwsbula/qwerty-viewer-releases/releases) · [Installation guide](INSTALL.md)
+[ZIP alternative](https://github.com/hwsbula/qwerty-viewer/releases/latest/download/Qwerti-Viewer-Mac.zip) · [All releases](https://github.com/hwsbula/qwerty-viewer/releases) · [Installation guide](../INSTALL.md)
 
 Open the DMG, drag **Qwerti Viewer** to **Applications**, eject the DMG, and open the app from Applications.
 
@@ -26,6 +26,6 @@ Use **Cameras → Add Camera** (⌘N) and paste the direct stream address that a
 
 One download contains native Apple Silicon and Intel code. Apple Silicon was tested; Intel playback still needs hardware testing. Camera compatibility depends on the actual stream address. Quit the app before replacing it in Applications; saved camera connections and preferences are preserved.
 
-This repository hosts public installers and installation instructions. Application source is maintained privately. FFmpeg source and third-party notices are supplied inside each app, and the corresponding FFmpeg source archive is also a release download. SHA256SUMS.txt lists optional download checksums.
+Application source, installers and installation instructions are maintained together in the main repository. FFmpeg source and third-party notices are supplied inside each app, and the corresponding FFmpeg source archive is also a release download. SHA256SUMS.txt lists optional download checksums.
 
-Report installation problems using [Issues](https://github.com/hwsbula/qwerty-viewer-releases/issues). Include your Mac chip type and macOS version; never post camera passwords or private stream addresses.
+Report installation problems using [Issues](https://github.com/hwsbula/qwerty-viewer/issues). Include your Mac chip type and macOS version; never post camera passwords or private stream addresses.
