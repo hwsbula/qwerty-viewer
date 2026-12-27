@@ -44,10 +44,9 @@ for points in [16, 32, 128, 256, 512]:
         pixels = points * scale
         suffix = '@2x' if scale == 2 else ''
         destination = iconset/f'icon_{points}x{points}{suffix}.png'
-        if pixels == 1024:
-            shutil.copy2(icon_source, destination)
-        else:
-            subprocess.run(['sips', '-z', str(pixels), str(pixels), str(icon_source), '--out', str(destination)], check=True, stdout=subprocess.DEVNULL)
+        # Generate each required size from the original, including larger representations
+        # when a supplied icon is smaller than 1024 pixels. Preserve the source PNG itself.
+        subprocess.run(['sips', '-z', str(pixels), str(pixels), str(icon_source), '--out', str(destination)], check=True, stdout=subprocess.DEVNULL)
 subprocess.run(['iconutil', '-c', 'icns', str(iconset), '-o', str(resources/'AppIcon.icns')], check=True)
 
 shutil.copytree(licenses, resources/'licenses')

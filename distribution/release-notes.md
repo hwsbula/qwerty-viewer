@@ -1,8 +1,8 @@
-# Qwerti Viewer 0.3.3
+# Qwerti Viewer 0.3.4
 
 ## Updated app icon
 
-This release uses the supplied blue-and-purple four-pane icon for the app in Finder, the Dock and the app switcher. The artwork is preserved, with all standard Mac icon sizes included.
+Replaces the app icon with the newly supplied dark rounded-square design and colorful circular center. The same artwork is used in Finder, the Dock and the app switcher, with all standard Mac icon sizes generated from the original image.
 
 ## Download and install
 
